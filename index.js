@@ -74,7 +74,7 @@ bot.on('messageCreate', async (message) => {
             return;
         }
 
-        const apiURL = `https://gloryrp.fun/api_key=&host=${input1}&port=${input2}&time=${input3}&method=${input4}`;
+        const apiURL = `https://gloryrp.fun/api_key=${process.env.GLORYRP_API_KEY}&host=${input1}&port=${input2}&time=${input3}&method=${input4}`;
         const headers = {
             'User-Agent': 'Mozila/5.0 (Gloryrp.fun)',
         };
@@ -167,7 +167,7 @@ bot.on('messageCreate', async (message) => {
             return;
         }
 
-        const apiURL = `https://gloryrp.fun/stop?api_key=`;
+        const apiURL = `https://gloryrp.fun/stop?api_key=${process.env.GLORYRP_API_KEY}`;
         const headers = {
             'User-Agent': 'Mozila/5.0 (Gloryrp.fun)',
         };
@@ -219,7 +219,7 @@ bot.on('messageCreate', async (message) => {
             await message.reply({ embeds: [embed], ephemeral: true });
             return;
         }
-        const apiURL = 'https://gloryrp.fun/ids?api_key=cRU6-1ktRA-coIO-r13pE&id=';
+        const apiURL = `https://gloryrp.fun/ids?api_key=${process.env.GLORYRP_API_KEY}&id=`;
         const headers = {
             'User-Agent': 'Mozila/5.0 (gloryrp.fun)',
         };
@@ -258,4 +258,4 @@ bot.on('messageCreate', async (message) => {
     }
 });
 
-bot.login('')
+bot.login(process.env.DISCORD_BOT_TOKEN)
